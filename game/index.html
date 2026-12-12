@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Reef — the maze that floods</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>TIDEBOUND REEF</h1>
+    <p class="tagline">The maze that floods: low paths drown as the tide rises, so the dry route keeps changing. Reach the lighthouse EXIT.</p>
+  </div>
+  <div class="level-picker" role="group" aria-label="Choose level">
+    <button class="level-btn" type="button">1 · Shallow</button>
+    <button class="level-btn" type="button">2 · Channels</button>
+    <button class="level-btn" type="button">3 · Surge</button>
+  </div>
+</header>
+
+<main>
+  <section class="board-wrap">
+    <canvas id="board" width="880" height="620" aria-label="Reef maze board"></canvas>
+    <div id="win-overlay" aria-live="polite">
+      <div class="win-card">
+        <h2 id="win-title">LIGHTHOUSE REACHED!</h2>
+        <div id="win-stars">★★★</div>
+        <p id="win-stats"></p>
+        <button id="next-btn" type="button">Next level</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div id="tide-box">
+      <div class="tide-text">
+        <div id="tide-phase">TIDE RISING</div>
+        <div id="tide-detail">low paths flood soon</div>
+      </div>
+      <div class="gauge" aria-hidden="true"><div id="gauge-fill"></div></div>
+      <div id="gauge-text">water 0%</div>
+    </div>
+
+    <div class="map-block">
+      <div class="map-label">CHART — fills in as you explore</div>
+      <canvas id="minimap" width="322" height="168" aria-label="Exploration minimap"></canvas>
+    </div>
+
+    <div class="level-line">
+      <strong id="level-name">Level 1</strong>
+      <span id="level-blurb"></span>
+    </div>
+
+    <div class="stats">
+      <div><span class="stat-label">TIME</span><span id="stat-timer">0:00</span></div>
+      <div><span class="stat-label">STEPS</span><span id="stat-steps">0</span></div>
+      <div><span class="stat-label">EXPLORED</span><span id="stat-explored">0%</span></div>
+      <div><span class="stat-label">SHELLS</span><span id="stat-shells">0/3</span></div>
+      <div><span class="stat-label">PAR</span><span id="stat-par">0:55</span></div>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <div class="legend">
+      <span><i class="sw ridge"></i>pale ridge = always dry</span>
+      <span><i class="sw low"></i>low sand = floods</span>
+      <span><i class="sw water"></i>blue = too deep</span>
+    </div>
+
+    <div class="controls">
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="new-btn" type="button">New maze</button>
+      <button id="sound-btn" type="button">Sound: on</button>
+    </div>
+
+    <div class="pad" aria-label="On-screen movement pad">
+      <span></span><button class="pad-btn" type="button" data-dir="0,-1">▲</button><span></span>
+      <button class="pad-btn" type="button" data-dir="-1,0">◀</button>
+      <button class="pad-btn" type="button" data-dir="0,1">▼</button>
+      <button class="pad-btn" type="button" data-dir="1,0">▶</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Move: WASD / arrows · Click or tap a dry cell to scuttle there · R restarts · Shallow slows you; a flooding cell washes you back (+5s).
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
